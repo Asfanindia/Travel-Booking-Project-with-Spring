@@ -1,3 +1,4 @@
+
 package com.travelbooking.service;
 
 import com.travelbooking.entity.Review;
@@ -5,6 +6,7 @@ import com.travelbooking.repository.ReviewRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class ReviewService {
@@ -18,5 +20,9 @@ public class ReviewService {
     public Review saveReview(Review review) {
         review.setReviewDate(LocalDateTime.now());
         return reviewRepository.save(review);
+    }
+
+    public List<Review> getReviewsByPlaceId(Integer placeId) {
+        return reviewRepository.findByPlaceId(placeId);
     }
 }
