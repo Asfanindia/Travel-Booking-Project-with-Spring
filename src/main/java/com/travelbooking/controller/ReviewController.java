@@ -1,3 +1,4 @@
+
 package com.travelbooking.controller;
 
 import com.travelbooking.dto.ReviewRequest;
@@ -6,8 +7,9 @@ import com.travelbooking.service.ReviewService;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("/api/reviews")
 public class ReviewController {
 
     private final ReviewService reviewService;
@@ -16,7 +18,7 @@ public class ReviewController {
         this.reviewService = reviewService;
     }
 
-    @PostMapping
+    @PostMapping("/api/reviews")
     public Review addReview(@RequestBody ReviewRequest request) {
         Review review = new Review();
         review.setUserId(request.getUserId());
@@ -25,5 +27,10 @@ public class ReviewController {
         review.setComment(request.getComment());
 
         return reviewService.saveReview(review);
+    }
+
+    @GetMapping("/api/places/{id}/reviews")
+    public List<Review> getReviewsByPlaceId(@PathVariable Integer id) {
+        return reviewService.getReviewsByPlaceId(id);
     }
 }
